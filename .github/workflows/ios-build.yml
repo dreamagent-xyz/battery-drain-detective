@@ -1,18 +1,19 @@
-name: iOS CI
+name: iOS CI & Build IPA
 
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: Build and Run Tests
+  build-test-and-package:
+    name: Build, Test & Package IPA
     runs-on: macos-14
 
     steps:
@@ -34,10 +35,29 @@ jobs:
             -enableCodeCoverage YES \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Build for Generic iOS Device
+      - name: Build Archive for Generic iOS Device
         run: |
-          xcodebuild clean build \
+          xcodebuild archive \
             -project BatteryDrainDetective.xcodeproj \
             -scheme BatteryDrainDetective \
+            -configuration Release \
             -destination "generic/platform=iOS" \
-            CODE_SIGNING_ALLOWED=NO
+            -archivePath "$RUNNER_TEMP/BatteryDrainDetective.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -r "$RUNNER_TEMP/BatteryDrainDetective.xcarchive/Products/Applications/BatteryDrainDetective.app" "$RUNNER_TEMP/Payload/"
+          cd "$RUNNER_TEMP"
+          zip -qr "BatteryDrainDetective.ipa" Payload
+          mv "BatteryDrainDetective.ipa" "$GITHUB_WORKSPACE/"
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BatteryDrainDetective-IPA
+          path: BatteryDrainDetective.ipa
+          retention-days: 14
