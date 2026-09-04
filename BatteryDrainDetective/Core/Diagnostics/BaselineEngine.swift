@@ -24,7 +24,21 @@ public enum BaselineEngine {
 
     /// Evaluates all historical observations to compute or refresh the PersonalBaseline.
     public static func computeBaseline(from historicalObservations: [BatteryObservation]) -> PersonalBaseline {
+        let defaultDrainRate = 5.0
+        let defaultChargingRate = 40.0
+
         let sorted = historicalObservations.sorted(by: { $0.timestamp < $1.timestamp })
+        guard sorted.count >= 2 else {
+            return PersonalBaseline(
+                typicalDrainRatePerHour: defaultDrainRate,
+                typicalChargingRatePerHour: defaultChargingRate,
+                totalObservationCount: sorted.count,
+                totalDischargingHoursSampled: 0.0,
+                normalDrainRateLowerBound: 2.0,
+                normalDrainRateUpperBound: 8.0,
+                confidenceScore: 0.1
+            )
+        }
 
         var rates: [Double] = []
         var totalHours: Double = 0.0
