@@ -60,10 +60,6 @@ public enum BaselineEngine {
             }
         }
 
-        // Default standard baseline if insufficient data: 5.0% / hr
-        let defaultDrainRate = 5.0
-        let defaultChargingRate = 40.0
-
         guard !rates.isEmpty else {
             return PersonalBaseline(
                 typicalDrainRatePerHour: defaultDrainRate,
