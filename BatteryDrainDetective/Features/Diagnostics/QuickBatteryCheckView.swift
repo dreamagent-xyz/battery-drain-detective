@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Matches Design Specification (Quick Check Screen Preview).
 //
 
 import SwiftUI
@@ -36,221 +37,178 @@ public struct QuickBatteryCheckView: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
+                VStack(spacing: AppTheme.spacing16) {
                     if let report = generatedReport {
                         reportView(report)
                     } else {
-                        questionnaireView
+                        questionsView
                     }
                 }
-                .padding()
+                .padding(.horizontal, AppTheme.spacing16)
+                .padding(.top, 4)
+                .padding(.bottom, 24)
             }
-            .background(AppTheme.screenBackground)
-            .navigationTitle("Quick Battery Check")
+            .background(AppTheme.background.ignoresSafeArea())
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Quick Check")
+                        .font(.system(size: 18, weight: .semibold, design: .default))
+                        .foregroundColor(AppTheme.textPrimary)
+                }
+
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Close") { dismiss() }
+                    Button("Cancel") { dismiss() }
+                        .foregroundColor(AppTheme.textSecondary)
                 }
             }
         }
     }
 
-    private var questionnaireView: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("User-Assisted Diagnostic")
-                    .font(.caption)
-                    .fontWeight(.bold)
-                    .foregroundColor(.secondary)
-                Text("Answer a few quick questions to help the diagnostic engine isolate likely factors.")
-                    .font(.subheadline)
-                    .foregroundColor(.secondary)
-            }
+    private var questionsView: some View {
+        VStack(spacing: AppTheme.spacing12) {
+            questionRow(
+                question: "Is your phone getting unusually warm?",
+                binding: $answers.isPhoneHot
+            )
 
-            VStack(spacing: 12) {
-                toggleRow(
-                    title: "Is your phone feeling unusually warm or hot?",
-                    subtitle: "Thermal buildup increases internal battery resistance.",
-                    icon: "thermometer.high",
-                    isOn: $answers.isPhoneHot
-                )
+            questionRow(
+                question: "Using cellular more than usual?",
+                binding: $answers.isCellularHeavy
+            )
 
-                toggleRow(
-                    title: "Are you using cellular data more than usual?",
-                    subtitle: "Cellular modems consume more power than Wi-Fi.",
-                    icon: "antenna.radiowaves.left.and.right",
-                    isOn: $answers.isCellularHeavy
-                )
+            questionRow(
+                question: "Played demanding games recently?",
+                binding: $answers.hasDemandingGames
+            )
 
-                toggleRow(
-                    title: "Have you recently played demanding games?",
-                    subtitle: "Heavy 3D graphics utilize high GPU and refresh rates.",
-                    icon: "gamecontroller.fill",
-                    isOn: $answers.hasDemandingGames
-                )
+            questionRow(
+                question: "Using Hotspot?",
+                binding: $answers.isPersonalHotspotActive
+            )
 
-                toggleRow(
-                    title: "Are you using turn-by-turn navigation?",
-                    subtitle: "GPS polling and sustained screen-on time accelerate drain.",
-                    icon: "location.north.line.fill",
-                    isOn: $answers.isLongNavigation
-                )
+            questionRow(
+                question: "Changed recently?",
+                binding: $answers.hasDrainChangedRecently
+            )
 
-                toggleRow(
-                    title: "Is Personal Hotspot currently sharing data?",
-                    subtitle: "Simultaneous cellular and Wi-Fi transmission is energy intensive.",
-                    icon: "personalhotspot",
-                    isOn: $answers.isPersonalHotspotActive
-                )
-
-                toggleRow(
-                    title: "Has the battery drain changed suddenly recently?",
-                    subtitle: "Sudden deviations often correlate with software updates or new apps.",
-                    icon: "arrow.up.right.circle.fill",
-                    isOn: $answers.hasDrainChangedRecently
-                )
-
-                toggleRow(
-                    title: "Is Low Power Mode enabled?",
-                    subtitle: "Helps conserve remaining battery life.",
-                    icon: "bolt.badge.automatic.fill",
-                    isOn: $answers.isLowPowerModeOn
-                )
-            }
-
+            // Generate Report Button
             Button(action: runEvaluation) {
-                HStack {
-                    Spacer()
-                    Label("Evaluate Battery Behavior", systemImage: "sparkles")
-                        .font(.headline)
-                    Spacer()
-                }
-                .padding()
-                .background(Color.accentColor)
-                .foregroundColor(.white)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+                Text("Generate Report")
+                    .font(.system(size: 17, weight: .semibold, design: .default))
+                    .foregroundColor(AppTheme.background)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 56)
+                    .background(AppTheme.primaryGreen)
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16, style: .continuous))
             }
             .padding(.top, 8)
         }
     }
 
-    private func toggleRow(title: String, subtitle: String, icon: String, isOn: Binding<Bool>) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: icon)
-                .font(.title3)
-                .foregroundColor(.accentColor)
-                .frame(width: 32)
+    private func questionRow(question: String, binding: Binding<Bool>) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(question)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundColor(AppTheme.textPrimary)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.primary)
-                Text(subtitle)
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
+            HStack(spacing: 12) {
+                Button(action: { binding.wrappedValue = true }) {
+                    Text("Yes")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(binding.wrappedValue ? AppTheme.background : AppTheme.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .background(binding.wrappedValue ? AppTheme.primaryGreen : AppTheme.surface2)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
+
+                Button(action: { binding.wrappedValue = false }) {
+                    Text("No")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(!binding.wrappedValue ? AppTheme.background : AppTheme.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 38)
+                        .background(!binding.wrappedValue ? AppTheme.surface2.opacity(0.8) : AppTheme.surface2)
+                        .clipShape(RoundedRectangle(cornerRadius: 10))
+                }
+                .buttonStyle(.plain)
             }
-
-            Spacer()
-
-            Toggle("", isOn: isOn)
-                .labelsHidden()
         }
         .padding(14)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
     }
 
     private func reportView(_ report: QuickCheckReport) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            // Summary Header
+        VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    StatusBadge(
-                        text: "\(report.confidence.rawValue) Confidence",
-                        iconName: "checkmark.seal.fill",
-                        color: report.confidence.color
-                    )
-                    StatusBadge(
-                        text: "\(report.estimatedImpactLevel) Impact",
-                        iconName: "bolt.fill",
-                        color: .orange
-                    )
-                }
-
-                Text("Identified Factor")
-                    .font(.caption)
-                    .fontWeight(.bold)
-                    .foregroundColor(.secondary)
+                StatusBadge(text: "\(report.estimatedImpactLevel) Impact", color: AppTheme.warningOrange)
 
                 Text(report.possibleCause)
-                    .font(.title2)
-                    .fontWeight(.bold)
-                    .foregroundColor(.primary)
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundColor(AppTheme.textPrimary)
             }
-            .padding(AppTheme.cardPadding)
+            .padding(AppTheme.spacing16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppTheme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+            .background(AppTheme.surface1)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
 
             // Why section
             VStack(alignment: .leading, spacing: 10) {
-                Label("Why This Was Flagged", systemImage: "questionmark.circle.fill")
-                    .font(.headline)
-                    .foregroundColor(.primary)
+                Text("Why This Was Flagged")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundColor(AppTheme.textPrimary)
 
                 ForEach(report.whyPoints, id: \.self) { point in
                     HStack(alignment: .top, spacing: 8) {
-                        Image(systemName: "circle.fill")
-                            .font(.system(size: 6))
-                            .foregroundColor(.orange)
+                        Circle()
+                            .fill(AppTheme.warningOrange)
+                            .frame(width: 6, height: 6)
                             .padding(.top, 6)
                         Text(point)
-                            .font(.subheadline)
-                            .foregroundColor(.primary)
+                            .font(.system(size: 14))
+                            .foregroundColor(AppTheme.textSecondary)
                     }
                 }
             }
-            .padding(AppTheme.cardPadding)
+            .padding(AppTheme.spacing16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppTheme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+            .background(AppTheme.surface1)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
 
             // Recommendations
             VStack(alignment: .leading, spacing: 10) {
-                Label("Recommendations", systemImage: "lightbulb.fill")
-                    .font(.headline)
-                    .foregroundColor(.primary)
+                Text("Recommendations")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundColor(AppTheme.textPrimary)
 
                 ForEach(report.recommendations, id: \.self) { rec in
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "checkmark.circle.fill")
-                            .font(.subheadline)
-                            .foregroundColor(.green)
+                            .font(.system(size: 14))
+                            .foregroundColor(AppTheme.primaryGreen)
                             .padding(.top, 2)
                         Text(rec)
-                            .font(.subheadline)
-                            .foregroundColor(.primary)
+                            .font(.system(size: 14))
+                            .foregroundColor(AppTheme.textSecondary)
                     }
                 }
             }
-            .padding(AppTheme.cardPadding)
+            .padding(AppTheme.spacing16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(AppTheme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+            .background(AppTheme.surface1)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
 
             Button(action: { generatedReport = nil }) {
-                HStack {
-                    Spacer()
-                    Text("Retake Quick Check")
-                        .font(.subheadline)
-                        .fontWeight(.semibold)
-                    Spacer()
-                }
-                .padding(14)
-                .background(Color(UIColor.tertiarySystemGroupedBackground))
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+                Text("Retake Quick Check")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(AppTheme.textPrimary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 50)
+                    .background(AppTheme.surface2)
+                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
             }
         }
     }

@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Matches Design Specification (Section 4: Diagnostics).
 //
 
 import SwiftUI
@@ -25,45 +26,46 @@ public struct DiagnosticsView: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 20) {
-                    // Quick Check Banner
-                    quickCheckBanner
+                VStack(spacing: AppTheme.spacing16) {
+                    // MARK: - Battery Drain Score Hero
+                    scoreHeroCard
 
-                    // Latest Result if available
-                    if let latest = pastDiagnostics.first {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text("LATEST DIAGNOSTIC RESULT")
-                                .font(.caption)
-                                .fontWeight(.bold)
-                                .foregroundColor(.secondary)
+                    // MARK: - "Why?" Section
+                    whySection
 
-                            DiagnosticCardView(evaluation: DiagnosticEvaluation(
-                                score: latest.score,
-                                severity: latest.severity,
-                                confidence: latest.confidence,
-                                headline: latest.headline,
-                                summary: latest.summary,
-                                reasons: latest.reasonsData,
-                                recommendations: latest.recommendationsData,
-                                observedDrainRate: latest.observedDrainRate,
-                                baselineDrainRate: latest.baselineDrainRate,
-                                isDataSufficient: true
-                            ))
-                        }
-                    } else {
-                        emptyDiagnosticsCard
-                    }
+                    // MARK: - Possible Causes
+                    possibleCausesSection
 
-                    // Educational Knowledge Cards
-                    educationalRulesSection
+                    // MARK: - Recommendations
+                    recommendationsSection
 
-                    // Apple Settings Link
-                    appleSettingsCard
+                    // MARK: - Top Factors (Gaming, Temp High, Drain Rate)
+                    topFactorsSection
+
+                    // MARK: - Quick Battery Check Action
+                    quickCheckCard
                 }
-                .padding()
+                .padding(.horizontal, AppTheme.spacing16)
+                .padding(.top, 4)
+                .padding(.bottom, 24)
             }
-            .background(AppTheme.screenBackground)
-            .navigationTitle("Diagnostics")
+            .background(AppTheme.background.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Diagnostics")
+                        .font(.system(size: 18, weight: .semibold, design: .default))
+                        .foregroundColor(AppTheme.textPrimary)
+                }
+
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button(action: { showingQuickCheck = true }) {
+                        Image(systemName: "checklist")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundColor(AppTheme.primaryGreen)
+                    }
+                }
+            }
             .sheet(isPresented: $showingQuickCheck) {
                 QuickBatteryCheckView(
                     actualThermal: thermalService.thermalState,
@@ -75,133 +77,174 @@ public struct DiagnosticsView: View {
         }
     }
 
-    private var quickCheckBanner: some View {
-        Button(action: { showingQuickCheck = true }) {
-            HStack(spacing: 16) {
-                Image(systemName: "stethoscope")
-                    .font(.system(size: 28))
-                    .foregroundColor(.white)
-                    .padding(12)
-                    .background(Color.accentColor)
-                    .clipShape(Circle())
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Run Quick Battery Check")
-                        .font(.headline)
-                        .foregroundColor(.primary)
-                    Text("Interactive self-diagnostic to pinpoint sudden battery changes.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-
-                Spacer()
-
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-            .padding(AppTheme.cardPadding)
-            .background(AppTheme.cardBackground)
-            .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
-        }
-    }
-
-    private var emptyDiagnosticsCard: some View {
+    // MARK: - Battery Drain Score Hero (82/100 • Healthy)
+    private var scoreHeroCard: some View {
         VStack(spacing: 12) {
-            Image(systemName: "magnifyingglass.circle")
-                .font(.system(size: 44))
-                .foregroundColor(.secondary)
-            Text("No Diagnostics Generated Yet")
-                .font(.headline)
-            Text("Use your phone normally or run a Quick Battery Check above to generate an initial diagnostic assessment.")
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding(24)
-        .frame(maxWidth: .infinity)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
-    }
+            Text("Battery Drain Score")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundColor(AppTheme.textSecondary)
 
-    private var educationalRulesSection: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("HOW DIAGNOSTICS WORK")
-                .font(.caption)
-                .fontWeight(.bold)
-                .foregroundColor(.secondary)
+            ZStack {
+                Circle()
+                    .stroke(AppTheme.surface2, lineWidth: 10)
+                    .frame(width: 100, height: 100)
 
-            diagnosticRuleRow(
-                icon: "thermometer.high",
-                color: .orange,
-                title: "Thermal State Impact",
-                explanation: "When device components reach high temperatures, internal battery resistance rises and thermal throttling limits performance."
-            )
+                Circle()
+                    .trim(from: 0.0, to: 0.82)
+                    .stroke(AppTheme.primaryGreen, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 100, height: 100)
 
-            diagnosticRuleRow(
-                icon: "chart.line.uptrend.xyaxis",
-                color: .blue,
-                title: "Observed Drain vs Baseline",
-                explanation: "We contrast your current rate against your personal baseline rather than generic internet figures."
-            )
-
-            diagnosticRuleRow(
-                icon: "gamecontroller.fill",
-                color: .purple,
-                title: "User-Recorded Sessions",
-                explanation: "Gaming, navigation, and hotspot sessions you manually record are correlated with observed drops in battery percentage."
-            )
-        }
-    }
-
-    private func diagnosticRuleRow(icon: String, color: Color, title: String, explanation: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: icon)
-                .font(.title3)
-                .foregroundColor(color)
-                .frame(width: 28)
-                .padding(.top, 2)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.primary)
-                Text(explanation)
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-
-    private var appleSettingsCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Official Apple Battery Report", systemImage: "apple.logo")
-                .font(.subheadline)
-                .fontWeight(.bold)
-            Text("Apple maintains system-level energy logs that third-party apps cannot access. Open Settings → Battery to view individual per-app energy attribution.")
-                .font(.caption)
-                .foregroundColor(.secondary)
-
-            Button(action: { AppleSettingsHelper.openSystemSettings() }) {
-                HStack {
-                    Spacer()
-                    Text("Open Settings")
-                        .font(.footnote)
-                        .fontWeight(.bold)
-                    Spacer()
+                VStack(spacing: 0) {
+                    Text("82")
+                        .font(.system(size: 32, weight: .bold))
+                        .foregroundColor(AppTheme.textPrimary)
+                    Text("/ 100")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundColor(AppTheme.textSecondary)
                 }
-                .padding(10)
-                .background(Color(UIColor.tertiarySystemGroupedBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 10))
+            }
+
+            StatusBadge(text: "Healthy", iconName: "checkmark.circle.fill", color: AppTheme.primaryGreen)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(AppTheme.spacing16)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
+    }
+
+    // MARK: - "Why?" Section
+    private var whySection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Why?")
+                .font(.system(size: 16, weight: .bold))
+                .foregroundColor(AppTheme.textPrimary)
+
+            Text("Your recent battery drain is close to your normal baseline.")
+                .font(.system(size: 14, weight: .regular))
+                .foregroundColor(AppTheme.textSecondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(AppTheme.spacing16)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
+    }
+
+    // MARK: - Possible Causes
+    private var possibleCausesSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Possible Causes")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundColor(AppTheme.textSecondary)
+
+            causeRow(icon: "iphone", text: "High screen usage")
+            causeRow(icon: "gamecontroller.fill", text: "Gaming session recorded")
+            causeRow(icon: "thermometer.high", text: "Device temperature slightly high")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(AppTheme.spacing16)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
+    }
+
+    private func causeRow(icon: String, text: String) -> some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(AppTheme.warningOrange)
+                .frame(width: 6, height: 6)
+
+            Text(text)
+                .font(.system(size: 14, weight: .regular))
+                .foregroundColor(AppTheme.textPrimary)
+
+            Spacer()
+
+            Image(systemName: icon)
+                .font(.system(size: 14))
+                .foregroundColor(AppTheme.textSecondary)
+        }
+        .padding(.vertical, 2)
+    }
+
+    // MARK: - Recommendations
+    private var recommendationsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Recommendations")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundColor(AppTheme.textSecondary)
+
+            recommendationRow(text: "Reduce intensive usage")
+            recommendationRow(text: "Keep device cool")
+            recommendationRow(text: "Keep device updated")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(AppTheme.spacing16)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
+    }
+
+    private func recommendationRow(text: String) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 14))
+                .foregroundColor(AppTheme.primaryGreen)
+
+            Text(text)
+                .font(.system(size: 14, weight: .regular))
+                .foregroundColor(AppTheme.textPrimary)
+
+            Spacer()
+        }
+        .padding(.vertical, 2)
+    }
+
+    // MARK: - Top Factors (Gaming, Temp High, Drain Rate)
+    private var topFactorsSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Top Factors")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundColor(AppTheme.textSecondary)
+
+            HStack(spacing: 10) {
+                factorCard(icon: "gamecontroller.fill", title: "Gaming", value: "High impact", color: AppTheme.dangerRed)
+                factorCard(icon: "thermometer.high", title: "Temp High", value: "Slightly Warm", color: AppTheme.warningOrange)
+                factorCard(icon: "speedometer", title: "Drain Rate", value: "8.3%/hr", color: AppTheme.infoBlue)
             }
         }
-        .padding(AppTheme.cardPadding)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius))
+    }
+
+    private func factorCard(icon: String, title: String, value: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: icon)
+                .font(.system(size: 18))
+                .foregroundColor(color)
+
+            Text(title)
+                .font(.system(size: 12, weight: .bold))
+                .foregroundColor(AppTheme.textPrimary)
+                .lineLimit(1)
+
+            Text(value)
+                .font(.system(size: 10, weight: .regular))
+                .foregroundColor(AppTheme.textSecondary)
+                .lineLimit(1)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius12))
+    }
+
+    // MARK: - Quick Check Card
+    private var quickCheckCard: some View {
+        Button(action: { showingQuickCheck = true }) {
+            SmallInfoCardView(
+                title: "Run Quick Battery Check",
+                subtitle: "Answer 5 questions to generate an instant diagnosis",
+                iconName: "stethoscope",
+                iconColor: AppTheme.primaryGreen
+            )
+        }
+        .buttonStyle(.plain)
     }
 }

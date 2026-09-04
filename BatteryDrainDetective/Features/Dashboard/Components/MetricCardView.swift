@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Design Spec: Height 94pt, Corner Radius 16pt, Title 13pt, Value 22pt Bold.
 //
 
 import SwiftUI
@@ -12,59 +13,83 @@ public struct MetricCardView: View {
     public let title: String
     public let value: String
     public let subtitle: String?
-    public let iconName: String
-    public let iconColor: Color
+    public let iconName: String?
+    public let badgeText: String?
+    public let badgeColor: Color?
 
     public init(
         title: String,
         value: String,
         subtitle: String? = nil,
-        iconName: String,
-        iconColor: Color = .blue
+        iconName: String? = nil,
+        badgeText: String? = nil,
+        badgeColor: Color? = nil
     ) {
         self.title = title
         self.value = value
         self.subtitle = subtitle
         self.iconName = iconName
-        self.iconColor = iconColor
+        self.badgeText = badgeText
+        self.badgeColor = badgeColor
+    }
+
+    // Convenience initializer for backwards compatibility
+    public init(
+        title: String,
+        value: String,
+        subtitle: String? = nil,
+        iconName: String,
+        iconColor: Color
+    ) {
+        self.title = title
+        self.value = value
+        self.subtitle = subtitle
+        self.iconName = iconName
+        self.badgeText = nil
+        self.badgeColor = iconColor
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Image(systemName: iconName)
-                    .font(.subheadline)
-                    .foregroundColor(iconColor)
-                    .frame(width: 24, height: 24)
-                    .background(iconColor.opacity(0.15))
-                    .clipShape(Circle())
-
-                Text(title)
-                    .font(.caption)
-                    .fontWeight(.medium)
-                    .foregroundColor(.secondary)
-                    .lineLimit(1)
-
-                Spacer()
-            }
-
-            Text(value)
-                .font(.system(.title3, design: .rounded))
-                .fontWeight(.bold)
-                .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 6) {
+            // Title
+            Text(title)
+                .font(.system(size: 13, weight: .regular, design: .default))
+                .foregroundColor(AppTheme.textSecondary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
 
-            if let sub = subtitle {
-                Text(sub)
-                    .font(.caption2)
-                    .foregroundColor(.secondary)
-                    .lineLimit(1)
+            // Value
+            Text(value)
+                .font(.system(size: 22, weight: .bold, design: .default))
+                .foregroundColor(AppTheme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+
+            Spacer(minLength: 0)
+
+            // Subtitle or Badge Row
+            HStack(spacing: 4) {
+                if let badge = badgeText {
+                    StatusBadge(text: badge, iconName: iconName, color: badgeColor ?? AppTheme.primaryGreen)
+                } else {
+                    if let icon = iconName {
+                        Image(systemName: icon)
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundColor(badgeColor ?? AppTheme.primaryGreen)
+                    }
+                    if let sub = subtitle {
+                        Text(sub)
+                            .font(.system(size: 11, weight: .regular, design: .default))
+                            .foregroundColor(AppTheme.textSecondary)
+                            .lineLimit(1)
+                    }
+                }
             }
         }
-        .padding(14)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius, style: .continuous))
+        .padding(12)
+        .frame(height: 94)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(title): \(value)\(subtitle != nil ? ", " + subtitle! : "")")
     }

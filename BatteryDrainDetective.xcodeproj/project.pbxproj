@@ -68,6 +68,11 @@
 		FD7DAA4AC75060380936F456 /* QuickCheckEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D8CDFCCFAA0D3316018C2F /* QuickCheckEngineTests.swift */; };
 		ED36DA8418FD6CCE3B0196BB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F93D483028B39FFACE3949C /* Assets.xcassets */; };
 		6BE8345AEB53F84C87DE7E0F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E09B11517373956E04BEBA3A /* PrivacyInfo.xcprivacy */; };
+		D443384D7E1443EAA6BCB2E3 /* LastChargeCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EAD1763513248A0A2A9F23E /* LastChargeCardView.swift */; };
+		9E0CBC0A631A4D69BCE1D946 /* SmallInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 306F6B62FAE943ADB994E123 /* SmallInfoCardView.swift */; };
+		F0EF033F72E64C99883F8395 /* ActivityChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DF084BA758B48C39D231B21 /* ActivityChip.swift */; };
+		7EBBBE788A5B49748B06EBC7 /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C762FF589E61428C90D66A4C /* SplashScreenView.swift */; };
+		2B75101D93404389B2BFC43E /* ExportDataView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3314B2029B4B93AA03FA62 /* ExportDataView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -146,6 +151,11 @@
 		E09B11517373956E04BEBA3A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 		2033D24AFA93E9CB5473D638 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Resources/Info.plist"; sourceTree = "<group>"; };
 		7F6A52E8D861A259F9B39A87 /* BatteryDrainDetective.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Resources/BatteryDrainDetective.entitlements"; sourceTree = "<group>"; };
+		5EAD1763513248A0A2A9F23E /* LastChargeCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/LastChargeCardView.swift"; sourceTree = "<group>"; };
+		306F6B62FAE943ADB994E123 /* SmallInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/SmallInfoCardView.swift"; sourceTree = "<group>"; };
+		4DF084BA758B48C39D231B21 /* ActivityChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/ActivityChip.swift"; sourceTree = "<group>"; };
+		C762FF589E61428C90D66A4C /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Onboarding/SplashScreenView.swift"; sourceTree = "<group>"; };
+		CC3314B2029B4B93AA03FA62 /* ExportDataView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/ExportDataView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -221,6 +231,11 @@
 				EA63CDB05347194CB9D70E10 /* DashboardView.swift */,
 				327FC1AAF4104A13192FB8E9 /* DashboardViewModel.swift */,
 				11A29FBDD5FA106781C5C5F6 /* BatteryRingView.swift */,
+				5EAD1763513248A0A2A9F23E /* LastChargeCardView.swift */,
+				306F6B62FAE943ADB994E123 /* SmallInfoCardView.swift */,
+				4DF084BA758B48C39D231B21 /* ActivityChip.swift */,
+				C762FF589E61428C90D66A4C /* SplashScreenView.swift */,
+				CC3314B2029B4B93AA03FA62 /* ExportDataView.swift */,
 				6CE061AD627B793F6FD1796C /* MetricCardView.swift */,
 				1B009A874ADAB7151EA3D587 /* ObservedTrendChartView.swift */,
 				AF8E5195E01F1C24A61176C8 /* ScoreCardView.swift */,
@@ -394,6 +409,11 @@
 				D8A9338193D2984304FBF9B0 /* DashboardView.swift in Sources */,
 				752793668DDED50B3A983E52 /* DashboardViewModel.swift in Sources */,
 				2937D034EFD03ACA19773E4C /* BatteryRingView.swift in Sources */,
+				D443384D7E1443EAA6BCB2E3 /* LastChargeCardView.swift in Sources */,
+				9E0CBC0A631A4D69BCE1D946 /* SmallInfoCardView.swift in Sources */,
+				F0EF033F72E64C99883F8395 /* ActivityChip.swift in Sources */,
+				7EBBBE788A5B49748B06EBC7 /* SplashScreenView.swift in Sources */,
+				2B75101D93404389B2BFC43E /* ExportDataView.swift in Sources */,
 				AA6671C7D11E7D07E06EC9DE /* MetricCardView.swift in Sources */,
 				0724AA9E0B2F68421C0FE2B5 /* ObservedTrendChartView.swift in Sources */,
 				7DB630D711AAA2E41AD38127 /* ScoreCardView.swift in Sources */,

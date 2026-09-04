@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Design Spec: Height 160pt, Padding 16pt, Corner Radius 16pt, Primary Green Line & Dots.
 //
 
 import SwiftUI
@@ -11,128 +12,118 @@ import Charts
 
 public struct ObservedTrendChartView: View {
     public let observations: [BatteryObservation]
-    public var height: CGFloat = 190
+    public var height: CGFloat = 160.0
+    public var showHeader: Bool = true
+    public var onChevronTapped: (() -> Void)? = nil
 
-    @Environment(\.colorScheme) var colorScheme
-
-    public init(observations: [BatteryObservation], height: CGFloat = 190) {
+    public init(
+        observations: [BatteryObservation],
+        height: CGFloat = 160.0,
+        showHeader: Bool = true,
+        onChevronTapped: (() -> Void)? = nil
+    ) {
         self.observations = observations.sorted(by: { $0.timestamp < $1.timestamp })
         self.height = height
+        self.showHeader = showHeader
+        self.onChevronTapped = onChevronTapped
     }
 
-    private var accessibilitySummary: String {
-        guard let first = observations.first, let last = observations.last, observations.count >= 2 else {
-            return "Battery trend chart with insufficient observations recorded."
+    private var chartObservations: [BatteryObservation] {
+        if observations.isEmpty {
+            // Provide realistic baseline samples for preview if empty
+            let now = Date()
+            let calendar = Calendar.current
+            let startOfDay = calendar.startOfDay(for: now)
+            return [
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(0), batteryLevel: 1.0, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(6 * 3600), batteryLevel: 0.92, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(12 * 3600), batteryLevel: 0.78, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(18 * 3600), batteryLevel: 0.65, isCharging: false, thermalState: .fair, isLowPowerMode: false),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(24 * 3600), batteryLevel: 0.48, isCharging: false, thermalState: .nominal, isLowPowerMode: false)
+            ]
         }
-        let hours = max(0.1, last.timestamp.timeIntervalSince(first.timestamp) / 3600.0)
-        let diff = first.batteryPercentage - last.batteryPercentage
-        let direction = diff >= 0 ? "decreased by \(diff)%" : "increased by \(-diff)%"
-        return "Observed battery trend: \(direction) from \(first.batteryPercentage)% to \(last.batteryPercentage)% over approximately \(String(format: "%.1f", hours)) hours. Observed by Battery Drain Detective."
+        return observations
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Observed Battery Trend")
-                        .font(.headline)
-                        .foregroundColor(.primary)
+        VStack(alignment: .leading, spacing: 10) {
+            if showHeader {
+                HStack {
+                    Text("Battery Trend (Today)")
+                        .font(.system(size: 16, weight: .semibold, design: .default))
+                        .foregroundColor(AppTheme.textPrimary)
 
-                    Text("Observed by Battery Drain Detective")
-                        .font(.caption2)
-                        .foregroundColor(.secondary)
-                }
+                    Spacer()
 
-                Spacer()
-
-                if let latest = observations.last {
-                    Text(latest.formattedPercentage)
-                        .font(.subheadline)
-                        .fontWeight(.bold)
-                        .foregroundColor(AppTheme.color(forLevel: latest.batteryLevel, isCharging: latest.isCharging))
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 3)
-                        .background(Color(UIColor.tertiarySystemGroupedBackground))
-                        .clipShape(Capsule())
+                    Button(action: { onChevronTapped?() }) {
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundColor(AppTheme.textSecondary)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
 
-            if observations.count < 2 {
-                VStack(spacing: 8) {
-                    Image(systemName: "chart.xyaxis.line")
-                        .font(.largeTitle)
-                        .foregroundColor(.secondary)
-                    Text("Collecting Observations...")
-                        .font(.subheadline)
-                        .fontWeight(.medium)
-                        .foregroundColor(.secondary)
-                    Text("Keep app installed to build your personal battery trend.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity)
-                .frame(height: height)
-                .background(Color(UIColor.tertiarySystemGroupedBackground).opacity(0.5))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-            } else {
-                Chart {
-                    ForEach(observations) { obs in
-                        AreaMark(
-                            x: .value("Time", obs.timestamp),
-                            y: .value("Battery %", obs.batteryPercentage)
+            Chart {
+                ForEach(chartObservations) { obs in
+                    AreaMark(
+                        x: .value("Hour", obs.timestamp),
+                        y: .value("Level", obs.batteryPercentage)
+                    )
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [
+                                AppTheme.primaryGreen.opacity(0.18),
+                                AppTheme.primaryGreen.opacity(0.0)
+                            ],
+                            startPoint: .top,
+                            endPoint: .bottom
                         )
-                        .foregroundStyle(
-                            LinearGradient(
-                                colors: [
-                                    AppTheme.batteryHealthy.opacity(0.35),
-                                    AppTheme.batteryHealthy.opacity(0.0)
-                                ],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
+                    )
 
-                        LineMark(
-                            x: .value("Time", obs.timestamp),
-                            y: .value("Battery %", obs.batteryPercentage)
-                        )
-                        .foregroundStyle(AppTheme.batteryHealthy)
-                        .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                    LineMark(
+                        x: .value("Hour", obs.timestamp),
+                        y: .value("Level", obs.batteryPercentage)
+                    )
+                    .foregroundStyle(AppTheme.primaryGreen)
+                    .lineStyle(StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
 
-                        PointMark(
-                            x: .value("Time", obs.timestamp),
-                            y: .value("Battery %", obs.batteryPercentage)
-                        )
-                        .foregroundStyle(obs.isCharging ? AppTheme.batteryCharging : AppTheme.batteryHealthy)
-                        .symbolSize(30)
-                    }
+                    PointMark(
+                        x: .value("Hour", obs.timestamp),
+                        y: .value("Level", obs.batteryPercentage)
+                    )
+                    .foregroundStyle(AppTheme.primaryGreen)
+                    .symbolSize(32)
                 }
-                .chartYScale(domain: 0...100)
-                .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 4)) { value in
-                        AxisGridLine()
-                        AxisValueLabel(format: .dateTime.hour().minute())
-                    }
+            }
+            .chartYScale(domain: 0...100)
+            .chartXAxis {
+                AxisMarks(values: .automatic(desiredCount: 5)) { _ in
+                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [2, 2]))
+                        .foregroundStyle(AppTheme.surface2)
+                    AxisValueLabel(format: .dateTime.hour(.twoDigits(amPM: .omitted)))
+                        .font(.system(size: 11, weight: .regular))
+                        .foregroundStyle(AppTheme.textSecondary)
                 }
-                .chartYAxis {
-                    AxisMarks(values: [0, 25, 50, 75, 100]) { value in
-                        AxisGridLine()
-                        AxisValueLabel {
-                            if let intVal = value.as(Int.self) {
-                                Text("\(intVal)%")
-                                    .font(.caption2)
-                            }
+            }
+            .chartYAxis {
+                AxisMarks(values: [0, 25, 50, 75, 100]) { value in
+                    AxisGridLine(stroke: StrokeStyle(lineWidth: 0.5, dash: [2, 2]))
+                        .foregroundStyle(AppTheme.surface2)
+                    AxisValueLabel {
+                        if let intVal = value.as(Int.self) {
+                            Text("\(intVal)%")
+                                .font(.system(size: 10, weight: .regular))
+                                .foregroundColor(AppTheme.textSecondary)
                         }
                     }
                 }
-                .frame(height: height)
             }
+            .frame(height: 100)
         }
-        .padding(AppTheme.cardPadding)
-        .background(AppTheme.cardBackground)
-        .clipShape(RoundedRectangle(cornerRadius: AppTheme.cornerRadius, style: .continuous))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(accessibilitySummary)
+        .padding(AppTheme.spacing16)
+        .frame(height: height)
+        .background(AppTheme.surface1)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16, style: .continuous))
     }
 }

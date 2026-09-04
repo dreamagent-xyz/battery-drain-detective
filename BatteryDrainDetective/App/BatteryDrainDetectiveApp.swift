@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Matches Design Specification (5 Tabs, Dark Theme, Splash Screen).
 //
 
 import SwiftUI
@@ -20,61 +21,100 @@ struct BatteryDrainDetectiveApp: App {
     @StateObject private var networkService = NetworkMonitorService()
     @StateObject private var appLockService = AppLockService.shared
 
-    @AppStorage("appAppearanceMode") private var appearanceMode: String = AppAppearanceMode.system.rawValue
+    @AppStorage("appAppearanceMode") private var appearanceMode: String = AppAppearanceMode.dark.rawValue
+    @State private var showingSplash = true
 
     private let modelContainer: ModelContainer
 
     init() {
         let container = AppDataStore.createProductionContainer()
         self.modelContainer = container
-        // Register background tasks early in lifecycle
         BackgroundObservationService.shared.registerBackgroundTask(with: container)
+
+        // Configure Global UIKit Navigation & TabBar Styling
+        let tabAppearance = UITabBarAppearance()
+        tabAppearance.configureWithOpaqueBackground()
+        tabAppearance.backgroundColor = UIColor(AppTheme.background)
+        tabAppearance.shadowColor = UIColor(AppTheme.surface2)
+
+        let itemAppearance = UITabBarItemAppearance()
+        itemAppearance.normal.iconColor = UIColor(AppTheme.textSecondary)
+        itemAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor(AppTheme.textSecondary)]
+        itemAppearance.selected.iconColor = UIColor(AppTheme.primaryGreen)
+        itemAppearance.selected.titleTextAttributes = [.foregroundColor: UIColor(AppTheme.primaryGreen)]
+
+        tabAppearance.stackedLayoutAppearance = itemAppearance
+        tabAppearance.inlineLayoutAppearance = itemAppearance
+        tabAppearance.compactInlineLayoutAppearance = itemAppearance
+
+        UITabBar.appearance().standardAppearance = tabAppearance
+        UITabBar.appearance().scrollEdgeAppearance = tabAppearance
+
+        let navAppearance = UINavigationBarAppearance()
+        navAppearance.configureWithOpaqueBackground()
+        navAppearance.backgroundColor = UIColor(AppTheme.background)
+        navAppearance.titleTextAttributes = [.foregroundColor: UIColor(AppTheme.textPrimary)]
+        navAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor(AppTheme.textPrimary)]
+        navAppearance.shadowColor = UIColor(AppTheme.surface2)
+
+        UINavigationBar.appearance().standardAppearance = navAppearance
+        UINavigationBar.appearance().scrollEdgeAppearance = navAppearance
+        UINavigationBar.appearance().compactAppearance = navAppearance
     }
 
     private var preferredColorScheme: ColorScheme? {
-        AppAppearanceMode(rawValue: appearanceMode)?.userInterfaceStyle
+        AppAppearanceMode(rawValue: appearanceMode)?.userInterfaceStyle ?? .dark
     }
 
     var body: some Scene {
         WindowGroup {
-            TabView(selection: $appState.selectedTab) {
-                DashboardView()
-                    .tabItem {
-                        Label("Dashboard", systemImage: "gauge.with.needle.fill")
-                    }
-                    .tag(AppTab.dashboard)
+            ZStack {
+                TabView(selection: $appState.selectedTab) {
+                    // Tab 1: Dashboard
+                    DashboardView()
+                        .tabItem {
+                            Label("Dashboard", systemImage: "gauge.with.needle.fill")
+                        }
+                        .tag(AppTab.dashboard)
 
-                DiagnosticsView()
-                    .tabItem {
-                        Label("Diagnostics", systemImage: "stethoscope")
-                    }
-                    .tag(AppTab.diagnostics)
+                    // Tab 2: History
+                    HistoryView()
+                        .tabItem {
+                            Label("History", systemImage: "clock.arrow.circlepath")
+                        }
+                        .tag(AppTab.history)
 
-                HistoryView()
-                    .tabItem {
-                        Label("History", systemImage: "chart.line.uptrend.xyaxis")
-                    }
-                    .tag(AppTab.history)
+                    // Tab 3: Activities
+                    ActivityLoggerView()
+                        .tabItem {
+                            Label("Activities", systemImage: "gamecontroller.fill")
+                        }
+                        .tag(AppTab.activities)
 
-                ActivityLoggerView()
-                    .tabItem {
-                        Label("Activities", systemImage: "gamecontroller.fill")
-                    }
-                    .tag(AppTab.activities)
+                    // Tab 4: Charging
+                    ChargingTrackerView()
+                        .tabItem {
+                            Label("Charging", systemImage: "bolt.batteryblock.fill")
+                        }
+                        .tag(AppTab.charging)
 
-                ChargingTrackerView()
-                    .tabItem {
-                        Label("Charging", systemImage: "bolt.batteryblock.fill")
-                    }
-                    .tag(AppTab.charging)
+                    // Tab 5: Settings
+                    SettingsView()
+                        .tabItem {
+                            Label("Settings", systemImage: "gearshape.fill")
+                        }
+                        .tag(AppTab.settings)
+                }
+                .tint(AppTheme.primaryGreen)
+                .preferredColorScheme(preferredColorScheme)
 
-                SettingsView()
-                    .tabItem {
-                        Label("Settings", systemImage: "gearshape.fill")
-                    }
-                    .tag(AppTab.settings)
+                // Splash Screen Overlay on Cold Launch
+                if showingSplash {
+                    SplashScreenView()
+                        .transition(.opacity)
+                        .zIndex(10)
+                }
             }
-            .preferredColorScheme(preferredColorScheme)
             .environmentObject(appState)
             .environmentObject(batteryService)
             .environmentObject(thermalService)
@@ -83,6 +123,14 @@ struct BatteryDrainDetectiveApp: App {
             .environmentObject(appLockService)
             .fullScreenCover(isPresented: $appState.showingOnboarding) {
                 OnboardingView(isPresented: $appState.showingOnboarding)
+            }
+            .onAppear {
+                // Dismiss splash screen smoothly after 1.2s
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+                    withAnimation(.easeInOut(duration: 0.4)) {
+                        showingSplash = false
+                    }
+                }
             }
             .onChange(of: scenePhase) { _, newPhase in
                 handleScenePhaseChange(newPhase)

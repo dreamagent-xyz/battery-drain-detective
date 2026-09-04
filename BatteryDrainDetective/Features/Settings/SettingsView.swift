@@ -4,6 +4,7 @@
 //
 //  Production-Grade iOS Battery Diagnostics App
 //  Strictly uses Apple Public APIs only.
+//  Matches Design Specification (Section 8: Settings).
 //
 
 import SwiftUI
@@ -13,93 +14,135 @@ public struct SettingsView: View {
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var appLockService: AppLockService
 
-    @Query private var allObservations: [BatteryObservation]
-    @Query private var allActivities: [ActivitySession]
-    @Query private var allCharging: [ChargingSession]
-
     @State private var showingBaselineResetAlert = false
-    @State private var shareSheetItem: ShareActivityItem?
+    @State private var showingExportSheet = false
+    @State private var unusualDrainAlerts = true
+    @State private var diagnosticReminders = true
+    @State private var lowDataReminders = false
 
     public init() {}
 
     public var body: some View {
         NavigationStack {
-            Form {
-                // Section 1: Security & App Lock
-                Section(header: Text("Security")) {
-                    Toggle(isOn: $appLockService.isAppLockEnabled) {
-                        HStack {
-                            Image(systemName: "faceid")
-                                .foregroundColor(.accentColor)
-                            Text("Lock Battery History")
+            ScrollView {
+                VStack(spacing: AppTheme.spacing16) {
+                    // Group 1: Appearance & Security
+                    settingsGroup(title: "Preferences") {
+                        NavigationLink(destination: AppearanceSettingsView()) {
+                            settingsRow(icon: "moon.fill", title: "Appearance", subtitle: "Dark Mode / System", iconColor: AppTheme.infoBlue)
+                        }
+
+                        Toggle(isOn: $appLockService.isAppLockEnabled) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "faceid")
+                                    .font(.system(size: 18))
+                                    .foregroundColor(AppTheme.primaryGreen)
+                                    .frame(width: 24)
+
+                                Text("App Lock (Face ID)")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundColor(AppTheme.textPrimary)
+                            }
+                        }
+                        .tint(AppTheme.primaryGreen)
+                        .padding(.vertical, 4)
+                        .onChange(of: appLockService.isAppLockEnabled) { _, newValue in
+                            if newValue {
+                                Task { _ = await appLockService.authenticate() }
+                            }
                         }
                     }
-                    .onChange(of: appLockService.isAppLockEnabled) { _, newValue in
-                        if newValue {
-                            Task {
-                                _ = await appLockService.authenticate()
+
+                    // Group 2: Notifications
+                    settingsGroup(title: "Notifications") {
+                        Toggle("Unusual Drain Alerts", isOn: $unusualDrainAlerts)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundColor(AppTheme.textPrimary)
+                            .tint(AppTheme.primaryGreen)
+
+                        Toggle("Diagnostic Reminders", isOn: $diagnosticReminders)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundColor(AppTheme.textPrimary)
+                            .tint(AppTheme.primaryGreen)
+
+                        Toggle("Low Data Reminders", isOn: $lowDataReminders)
+                            .font(.system(size: 15, weight: .medium))
+                            .foregroundColor(AppTheme.textPrimary)
+                            .tint(AppTheme.primaryGreen)
+                    }
+
+                    // Group 3: Data & Privacy
+                    settingsGroup(title: "Data & Privacy") {
+                        Button(action: { showingExportSheet = true }) {
+                            settingsRow(icon: "square.and.arrow.up", title: "Data & Export", subtitle: "PDF, CSV, JSON", iconColor: AppTheme.primaryGreen)
+                        }
+                        .buttonStyle(.plain)
+
+                        NavigationLink(destination: PrivacyCenterView()) {
+                            settingsRow(icon: "hand.raised.fill", title: "Privacy Center", subtitle: "100% Local Storage", iconColor: AppTheme.primaryGreen)
+                        }
+
+                        NavigationLink(destination: DiagnosticsView()) {
+                            settingsRow(icon: "stethoscope", title: "Diagnostics", subtitle: "Rules & Heuristics", iconColor: AppTheme.infoBlue)
+                        }
+
+                        Button(action: { showingBaselineResetAlert = true }) {
+                            settingsRow(icon: "arrow.counterclockwise", title: "Reset Baseline", subtitle: "Recalibrate statistical average", iconColor: AppTheme.warningOrange)
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    // Group 4: About
+                    settingsGroup(title: "About") {
+                        HStack {
+                            Text("Version")
+                                .font(.system(size: 15))
+                                .foregroundColor(AppTheme.textPrimary)
+                            Spacer()
+                            Text("1.0.0 (Production)")
+                                .font(.system(size: 14))
+                                .foregroundColor(AppTheme.textSecondary)
+                        }
+
+                        HStack {
+                            Text("License")
+                                .font(.system(size: 15))
+                                .foregroundColor(AppTheme.textPrimary)
+                            Spacer()
+                            Text("MIT Open Source")
+                                .font(.system(size: 14))
+                                .foregroundColor(AppTheme.textSecondary)
+                        }
+
+                        Link(destination: URL(string: "https://github.com/Aman-Nara/battery-drain-detective")!) {
+                            HStack {
+                                Text("GitHub Repository")
+                                    .font(.system(size: 15))
+                                    .foregroundColor(AppTheme.primaryGreen)
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: 13))
+                                    .foregroundColor(AppTheme.primaryGreen)
                             }
                         }
                     }
                 }
-
-                // Section 2: Preferences
-                Section(header: Text("Preferences")) {
-                    NavigationLink(destination: AppearanceSettingsView()) {
-                        Label("Appearance", systemImage: "paintbrush.fill")
-                    }
-
-                    NavigationLink(destination: NotificationSettingsView()) {
-                        Label("Notifications", systemImage: "bell.badge.fill")
-                    }
-
-                    NavigationLink(destination: AppleSettingsGuideView()) {
-                        Label("Apple Battery Report Guide", systemImage: "apple.logo")
-                    }
-                }
-
-                // Section 3: Data & Privacy
-                Section(header: Text("Data & Privacy")) {
-                    NavigationLink(destination: PrivacyCenterView()) {
-                        Label("Privacy Center", systemImage: "hand.raised.fill")
-                    }
-
-                    Button(action: exportCSV) {
-                        Label("Export Data as CSV", systemImage: "doc.text")
-                    }
-
-                    Button(action: exportJSON) {
-                        Label("Export Data as JSON", systemImage: "curlybraces")
-                    }
-
-                    Button(role: .destructive, action: { showingBaselineResetAlert = true }) {
-                        Label("Reset Personal Baseline", systemImage: "arrow.counterclockwise")
-                            .foregroundColor(.orange)
-                    }
-                }
-
-                // Section 4: About
-                Section(header: Text("About Battery Drain Detective")) {
-                    HStack {
-                        Text("Version")
-                        Spacer()
-                        Text("1.0.0 (Build 1)")
-                            .foregroundColor(.secondary)
-                    }
-
-                    HStack {
-                        Text("License")
-                        Spacer()
-                        Text("MIT Open Source")
-                            .foregroundColor(.secondary)
-                    }
-
-                    Link(destination: URL(string: "https://github.com/opensource/battery-drain-detective")!) {
-                        Label("GitHub Repository", systemImage: "link")
-                    }
+                .padding(.horizontal, AppTheme.spacing16)
+                .padding(.top, 4)
+                .padding(.bottom, 24)
+            }
+            .background(AppTheme.background.ignoresSafeArea())
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text("Settings")
+                        .font(.system(size: 18, weight: .semibold, design: .default))
+                        .foregroundColor(AppTheme.textPrimary)
                 }
             }
-            .navigationTitle("Settings")
+            .sheet(isPresented: $showingExportSheet) {
+                ExportDataView()
+            }
             .confirmationDialog(
                 "Reset Personal Baseline?",
                 isPresented: $showingBaselineResetAlert,
@@ -110,12 +153,53 @@ public struct SettingsView: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("This resets the calculated statistical normal drain and charging rates. A new baseline will be compiled from subsequent observations.")
-            }
-            .sheet(item: $shareSheetItem) { item in
-                ShareSheet(activityItems: [item.url])
+                Text("This will clear calculated statistical variance and normal rates. A new personal baseline will build from new observations.")
             }
         }
+    }
+
+    private func settingsGroup<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title)
+                .font(.system(size: 12, weight: .bold))
+                .foregroundColor(AppTheme.textSecondary)
+                .padding(.leading, 4)
+
+            VStack(spacing: 12) {
+                content()
+            }
+            .padding(14)
+            .background(AppTheme.surface1)
+            .clipShape(RoundedRectangle(cornerRadius: AppTheme.radius16))
+        }
+    }
+
+    private func settingsRow(icon: String, title: String, subtitle: String?, iconColor: Color) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 16))
+                .foregroundColor(iconColor)
+                .frame(width: 24)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundColor(AppTheme.textPrimary)
+
+                if let sub = subtitle {
+                    Text(sub)
+                        .font(.system(size: 12))
+                        .foregroundColor(AppTheme.textSecondary)
+                }
+            }
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(AppTheme.textSecondary)
+        }
+        .padding(.vertical, 4)
     }
 
     private func resetBaseline() {
@@ -125,22 +209,6 @@ public struct SettingsView: View {
                 modelContext.delete(b)
             }
             try? modelContext.save()
-        }
-    }
-
-    private func exportCSV() {
-        if let url = try? ExportService.generateCSV(observations: allObservations) {
-            self.shareSheetItem = ShareActivityItem(url: url)
-        }
-    }
-
-    private func exportJSON() {
-        if let url = try? ExportService.generateJSON(
-            observations: allObservations,
-            activities: allActivities,
-            charging: allCharging
-        ) {
-            self.shareSheetItem = ShareActivityItem(url: url)
         }
     }
 }
