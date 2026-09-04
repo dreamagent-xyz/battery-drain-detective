@@ -1,0 +1,31 @@
+# Xcode
+.DS_Store
+*/.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+project.xcworkspace/
+xcuserdata/
+*.xcuserdatad/
+*.xcbkptlist
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# CocoaPods & Carthage
+Pods/
+Carthage/Build/
+
+# Temporary Export Artifacts
+*.ipa
+*.dSYM.zip
+*.xcarchive
+*.json.tmp
+*.csv.tmp

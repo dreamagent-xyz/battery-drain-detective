@@ -1,0 +1,614 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A31AD35ED8E80430696B82A5 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB71FB7734AB61B71DD91921 /* AppState.swift */; };
+		2E53FA388ED5DE8B3061AF4F /* BatteryDrainDetectiveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3DE2FC20E07D6D6267BEE36 /* BatteryDrainDetectiveApp.swift */; };
+		9F92B2349FD91B2E41073024 /* BaselineEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0872E127B224CE126E736C88 /* BaselineEngine.swift */; };
+		7D4E4AF13BA463D5A200E0AB /* DiagnosticEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F4A71F4A9BFBED7D2606210 /* DiagnosticEngine.swift */; };
+		C49005ACFC0EF1EF4A8E9C6C /* DrainRateCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3CCBCBE4A8A495BB4A3EA0 /* DrainRateCalculator.swift */; };
+		B3DF777F8DA0ED6FF2B87F42 /* QuickCheckEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9B7EA4DAB89311DB64C0BD /* QuickCheckEngine.swift */; };
+		0834B0F182F2ED340764A3E7 /* ActivitySession.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DC6CB6ACEBB0532D68A47D /* ActivitySession.swift */; };
+		3A545230FA070FFA5009783E /* BatteryObservation.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE5AE416C27E2F3EBF140B7E /* BatteryObservation.swift */; };
+		031C6EECDEAD7F7ADB26B352 /* ChargingSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C827E5000BACC0666E76BD3D /* ChargingSession.swift */; };
+		1675EFA373370D80A29F012A /* DiagnosticResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF1179EB2B2BA94BFADB5BC /* DiagnosticResult.swift */; };
+		CF3BF00497DD388DC12B57DF /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0C533BEE0A203984DEDE7FA /* Enums.swift */; };
+		A16FEBF37EDB51CC498AF615 /* PersonalBaseline.swift in Sources */ = {isa = PBXBuildFile; fileRef = E39341DEDA5A95CA7CE04E7A /* PersonalBaseline.swift */; };
+		E1DE6C2345A2FEAA90A4D30A /* AppLockService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5EE17E5AE5420B773AAC7F /* AppLockService.swift */; };
+		72BA4737533FA99347C7F738 /* BackgroundObservationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004A0855312EA4EF5FAD520D /* BackgroundObservationService.swift */; };
+		0A543AE62571DA4A695A3122 /* BatteryMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC39DC45D207DDC5853195A /* BatteryMonitorService.swift */; };
+		4B04517973266E229DA111E9 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E6D5B23F1989A0C81014B26 /* ExportService.swift */; };
+		1D9B6DD3FE8D9106B9624C48 /* LowPowerModeMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFF28B4790A6F5B5E81C0AF /* LowPowerModeMonitorService.swift */; };
+		5B5B5712736116C197A1740D /* NetworkMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A180E51CFFD4D76CEEA40ED0 /* NetworkMonitorService.swift */; };
+		D37F048B5F6327066806D131 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C15C3987C363EE7C81F827 /* NotificationService.swift */; };
+		6ACA38AE8D6C59A75EA61205 /* ThermalMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B63751D40A9BEB8C7390768 /* ThermalMonitorService.swift */; };
+		9EFD39B498B01C09488B7A52 /* ModelContainer+Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0F6465ABE579A0A4F830DD /* ModelContainer+Configuration.swift */; };
+		F50C4FF09C93751D1DB77CEE /* SampleDataGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E356F673C7F7614D664BB0B /* SampleDataGenerator.swift */; };
+		A7B9DF1D5B20ED4E1622847C /* AppLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 156E2094D42452FE264DE361 /* AppLogger.swift */; };
+		87BB3E6E24A9967C4EE82EDA /* AppleSettingsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FED08320F4D8E6B2D846AF8 /* AppleSettingsHelper.swift */; };
+		AD5BE6D972E5AC0D6C90E56C /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87A118A2EB02AF12748409DD /* DesignSystem.swift */; };
+		F25E56A8A3B3B4BBF6BAEEE4 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CE7CF4979867B715E3B46C7 /* Formatters.swift */; };
+		224117E6ACE8C047C1EF0940 /* ActivityLoggerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA730995BEE974A13632300 /* ActivityLoggerView.swift */; };
+		EF48E085D3CF2EDBF95F7FE9 /* ActivityViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1C1DE9ADDF358C9F3E7CE6 /* ActivityViewModel.swift */; };
+		C7C5F6CAE939C569E98E21D6 /* ActivitySessionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430D7F6956AEBC963FE7BA2E /* ActivitySessionCard.swift */; };
+		051BDFABC49817A3D62442A7 /* ChargingTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61E40B625F4B9733D71DD5BE /* ChargingTrackerView.swift */; };
+		102575CB0388665255382C38 /* ChargingSessionRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76127D51E49C6AD7CADBA4B /* ChargingSessionRow.swift */; };
+		D8A9338193D2984304FBF9B0 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA63CDB05347194CB9D70E10 /* DashboardView.swift */; };
+		752793668DDED50B3A983E52 /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 327FC1AAF4104A13192FB8E9 /* DashboardViewModel.swift */; };
+		2937D034EFD03ACA19773E4C /* BatteryRingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11A29FBDD5FA106781C5C5F6 /* BatteryRingView.swift */; };
+		AA6671C7D11E7D07E06EC9DE /* MetricCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CE061AD627B793F6FD1796C /* MetricCardView.swift */; };
+		0724AA9E0B2F68421C0FE2B5 /* ObservedTrendChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B009A874ADAB7151EA3D587 /* ObservedTrendChartView.swift */; };
+		7DB630D711AAA2E41AD38127 /* ScoreCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8E5195E01F1C24A61176C8 /* ScoreCardView.swift */; };
+		2713E96407A45972BF5D5664 /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF6D41D3ECC02106389CB171 /* StatusBadge.swift */; };
+		A8680B7A993BD2EFCE8A270D /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18FB226622D0F10533CB9CBC /* DiagnosticsView.swift */; };
+		FE318EB4F0F2D4796641FCA2 /* QuickBatteryCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A20EF67E2E13CFD43CC0453 /* QuickBatteryCheckView.swift */; };
+		7F700097FCAE50F215995842 /* DiagnosticCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87607710A9F0602CBA80C4EF /* DiagnosticCardView.swift */; };
+		3FCC3104FFE22FFE792C18AB /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDAA0C2D792F17B72338B146 /* HistoryView.swift */; };
+		E0FD71B9B028A35B14711FA6 /* HistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 037E0217AEB1FC0583024876 /* HistoryViewModel.swift */; };
+		98DC50FABFBCC58D99817B38 /* ObservationRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CB2D84C504C48E27BB780F4 /* ObservationRowView.swift */; };
+		A39E29DA77EB4795F37B6224 /* OnboardingModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C05AE5C42EE4178425880D /* OnboardingModel.swift */; };
+		12C04B0946E90DB7C1DB0F42 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4DD9C96CFB60B82F233DD7F /* OnboardingView.swift */; };
+		0C2A990EDCF7860F2873FAA5 /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82359635FA3CD629705FE917 /* AppearanceSettingsView.swift */; };
+		A559E8856B62BCE4030094A1 /* AppleSettingsGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D29BFF59DA42A58AAAA2BCF /* AppleSettingsGuideView.swift */; };
+		F5FBCB569A8CC7A02BB24489 /* NotificationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE782E8560B0617CEB4CD9A /* NotificationSettingsView.swift */; };
+		41684C3EFEC5AB066A10DD13 /* PrivacyCenterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BFBD59AB8C6DA32C43D29B /* PrivacyCenterView.swift */; };
+		D7B1D50CABB2E1535FB46B92 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52C9477F669BA20338FEBBF5 /* SettingsView.swift */; };
+		FC5FDBCD9F1EFF63C0061780 /* BatteryDrainWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53159E1353DAC6942630F822 /* BatteryDrainWidget.swift */; };
+		26A46DCF65C461A6A66C8E37 /* BatteryDrainWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430D6F5E8C103174D353CBBB /* BatteryDrainWidgetBundle.swift */; };
+		F8DF1F9339F36BFFB1F20271 /* BaselineEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A38346DB58670B54E7126E5 /* BaselineEngineTests.swift */; };
+		A9486BFEC1BA43381FBC2680 /* DiagnosticEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 314EF1179AD5B511F27B3819 /* DiagnosticEngineTests.swift */; };
+		4D55D99A09C0F2D976977BA1 /* DrainRateCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17F78EA46C1581CA5E3C0335 /* DrainRateCalculatorTests.swift */; };
+		4F927BB602275CD1BDDF10B8 /* EdgeCasesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AF87745F3AAC5AD3FEDE13C /* EdgeCasesTests.swift */; };
+		87D5010CAC4610B0FD615D86 /* ExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7996AAB5396696F7D5F045B6 /* ExportServiceTests.swift */; };
+		FD7DAA4AC75060380936F456 /* QuickCheckEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D8CDFCCFAA0D3316018C2F /* QuickCheckEngineTests.swift */; };
+		ED36DA8418FD6CCE3B0196BB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9F93D483028B39FFACE3949C /* Assets.xcassets */; };
+		6BE8345AEB53F84C87DE7E0F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E09B11517373956E04BEBA3A /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A8AA81438BA5E9880F61B988 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B9A8B27FD46F4FAC42423CAD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 87A11C273CBC4D69AF8383AE;
+			remoteInfo = BatteryDrainDetective;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		FEAD8D5B5FC9854C1E1F3D2D /* BatteryDrainDetective.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BatteryDrainDetective.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DF8010F5784AB0E5C13674A /* BatteryDrainDetectiveTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BatteryDrainDetectiveTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB71FB7734AB61B71DD91921 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/AppState.swift"; sourceTree = "<group>"; };
+		C3DE2FC20E07D6D6267BEE36 /* BatteryDrainDetectiveApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/BatteryDrainDetectiveApp.swift"; sourceTree = "<group>"; };
+		0872E127B224CE126E736C88 /* BaselineEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Diagnostics/BaselineEngine.swift"; sourceTree = "<group>"; };
+		3F4A71F4A9BFBED7D2606210 /* DiagnosticEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Diagnostics/DiagnosticEngine.swift"; sourceTree = "<group>"; };
+		5B3CCBCBE4A8A495BB4A3EA0 /* DrainRateCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Diagnostics/DrainRateCalculator.swift"; sourceTree = "<group>"; };
+		BD9B7EA4DAB89311DB64C0BD /* QuickCheckEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Diagnostics/QuickCheckEngine.swift"; sourceTree = "<group>"; };
+		E1DC6CB6ACEBB0532D68A47D /* ActivitySession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/ActivitySession.swift"; sourceTree = "<group>"; };
+		EE5AE416C27E2F3EBF140B7E /* BatteryObservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/BatteryObservation.swift"; sourceTree = "<group>"; };
+		C827E5000BACC0666E76BD3D /* ChargingSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/ChargingSession.swift"; sourceTree = "<group>"; };
+		7FF1179EB2B2BA94BFADB5BC /* DiagnosticResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/DiagnosticResult.swift"; sourceTree = "<group>"; };
+		E0C533BEE0A203984DEDE7FA /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/Enums.swift"; sourceTree = "<group>"; };
+		E39341DEDA5A95CA7CE04E7A /* PersonalBaseline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Models/PersonalBaseline.swift"; sourceTree = "<group>"; };
+		9E5EE17E5AE5420B773AAC7F /* AppLockService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/AppLockService.swift"; sourceTree = "<group>"; };
+		004A0855312EA4EF5FAD520D /* BackgroundObservationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/BackgroundObservationService.swift"; sourceTree = "<group>"; };
+		2BC39DC45D207DDC5853195A /* BatteryMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/BatteryMonitorService.swift"; sourceTree = "<group>"; };
+		3E6D5B23F1989A0C81014B26 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/ExportService.swift"; sourceTree = "<group>"; };
+		0FFF28B4790A6F5B5E81C0AF /* LowPowerModeMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/LowPowerModeMonitorService.swift"; sourceTree = "<group>"; };
+		A180E51CFFD4D76CEEA40ED0 /* NetworkMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/NetworkMonitorService.swift"; sourceTree = "<group>"; };
+		A1C15C3987C363EE7C81F827 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/NotificationService.swift"; sourceTree = "<group>"; };
+		0B63751D40A9BEB8C7390768 /* ThermalMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Services/ThermalMonitorService.swift"; sourceTree = "<group>"; };
+		5E0F6465ABE579A0A4F830DD /* ModelContainer+Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Storage/ModelContainer+Configuration.swift"; sourceTree = "<group>"; };
+		7E356F673C7F7614D664BB0B /* SampleDataGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Storage/SampleDataGenerator.swift"; sourceTree = "<group>"; };
+		156E2094D42452FE264DE361 /* AppLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Utilities/AppLogger.swift"; sourceTree = "<group>"; };
+		0FED08320F4D8E6B2D846AF8 /* AppleSettingsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Utilities/AppleSettingsHelper.swift"; sourceTree = "<group>"; };
+		87A118A2EB02AF12748409DD /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Utilities/DesignSystem.swift"; sourceTree = "<group>"; };
+		4CE7CF4979867B715E3B46C7 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/Utilities/Formatters.swift"; sourceTree = "<group>"; };
+		3DA730995BEE974A13632300 /* ActivityLoggerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Activities/ActivityLoggerView.swift"; sourceTree = "<group>"; };
+		8A1C1DE9ADDF358C9F3E7CE6 /* ActivityViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Activities/ActivityViewModel.swift"; sourceTree = "<group>"; };
+		430D7F6956AEBC963FE7BA2E /* ActivitySessionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Activities/Components/ActivitySessionCard.swift"; sourceTree = "<group>"; };
+		61E40B625F4B9733D71DD5BE /* ChargingTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Charging/ChargingTrackerView.swift"; sourceTree = "<group>"; };
+		F76127D51E49C6AD7CADBA4B /* ChargingSessionRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Charging/Components/ChargingSessionRow.swift"; sourceTree = "<group>"; };
+		EA63CDB05347194CB9D70E10 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/DashboardView.swift"; sourceTree = "<group>"; };
+		327FC1AAF4104A13192FB8E9 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/DashboardViewModel.swift"; sourceTree = "<group>"; };
+		11A29FBDD5FA106781C5C5F6 /* BatteryRingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/BatteryRingView.swift"; sourceTree = "<group>"; };
+		6CE061AD627B793F6FD1796C /* MetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/MetricCardView.swift"; sourceTree = "<group>"; };
+		1B009A874ADAB7151EA3D587 /* ObservedTrendChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/ObservedTrendChartView.swift"; sourceTree = "<group>"; };
+		AF8E5195E01F1C24A61176C8 /* ScoreCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/ScoreCardView.swift"; sourceTree = "<group>"; };
+		EF6D41D3ECC02106389CB171 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Dashboard/Components/StatusBadge.swift"; sourceTree = "<group>"; };
+		18FB226622D0F10533CB9CBC /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Diagnostics/DiagnosticsView.swift"; sourceTree = "<group>"; };
+		1A20EF67E2E13CFD43CC0453 /* QuickBatteryCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Diagnostics/QuickBatteryCheckView.swift"; sourceTree = "<group>"; };
+		87607710A9F0602CBA80C4EF /* DiagnosticCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Diagnostics/Components/DiagnosticCardView.swift"; sourceTree = "<group>"; };
+		BDAA0C2D792F17B72338B146 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/History/HistoryView.swift"; sourceTree = "<group>"; };
+		037E0217AEB1FC0583024876 /* HistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/History/HistoryViewModel.swift"; sourceTree = "<group>"; };
+		2CB2D84C504C48E27BB780F4 /* ObservationRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/History/Components/ObservationRowView.swift"; sourceTree = "<group>"; };
+		A3C05AE5C42EE4178425880D /* OnboardingModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Onboarding/OnboardingModel.swift"; sourceTree = "<group>"; };
+		B4DD9C96CFB60B82F233DD7F /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Onboarding/OnboardingView.swift"; sourceTree = "<group>"; };
+		82359635FA3CD629705FE917 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/AppearanceSettingsView.swift"; sourceTree = "<group>"; };
+		3D29BFF59DA42A58AAAA2BCF /* AppleSettingsGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/AppleSettingsGuideView.swift"; sourceTree = "<group>"; };
+		4DE782E8560B0617CEB4CD9A /* NotificationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/NotificationSettingsView.swift"; sourceTree = "<group>"; };
+		C7BFBD59AB8C6DA32C43D29B /* PrivacyCenterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/PrivacyCenterView.swift"; sourceTree = "<group>"; };
+		52C9477F669BA20338FEBBF5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Features/Settings/SettingsView.swift"; sourceTree = "<group>"; };
+		53159E1353DAC6942630F822 /* BatteryDrainWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Widgets/BatteryDrainWidget.swift"; sourceTree = "<group>"; };
+		430D6F5E8C103174D353CBBB /* BatteryDrainWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Widgets/BatteryDrainWidgetBundle.swift"; sourceTree = "<group>"; };
+		9A38346DB58670B54E7126E5 /* BaselineEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BaselineEngineTests.swift"; sourceTree = "<group>"; };
+		314EF1179AD5B511F27B3819 /* DiagnosticEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DiagnosticEngineTests.swift"; sourceTree = "<group>"; };
+		17F78EA46C1581CA5E3C0335 /* DrainRateCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DrainRateCalculatorTests.swift"; sourceTree = "<group>"; };
+		7AF87745F3AAC5AD3FEDE13C /* EdgeCasesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EdgeCasesTests.swift"; sourceTree = "<group>"; };
+		7996AAB5396696F7D5F045B6 /* ExportServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ExportServiceTests.swift"; sourceTree = "<group>"; };
+		38D8CDFCCFAA0D3316018C2F /* QuickCheckEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuickCheckEngineTests.swift"; sourceTree = "<group>"; };
+		9F93D483028B39FFACE3949C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Resources/Assets.xcassets"; sourceTree = "<group>"; };
+		E09B11517373956E04BEBA3A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "Resources/PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
+		2033D24AFA93E9CB5473D638 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Resources/Info.plist"; sourceTree = "<group>"; };
+		7F6A52E8D861A259F9B39A87 /* BatteryDrainDetective.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Resources/BatteryDrainDetective.entitlements"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		DC311F277FE8FE2B546D1CFA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A08AE63E4DB8EDE9CD14DA55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		396AE4B78ADCA057876B0448 = {
+			isa = PBXGroup;
+			children = (
+				77C037C483DC6B00C463C5F9 /* BatteryDrainDetective */,
+				5B01700930551638EE080992 /* BatteryDrainDetectiveTests */,
+				B879358E0122ADB25F226773 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B879358E0122ADB25F226773 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FEAD8D5B5FC9854C1E1F3D2D /* BatteryDrainDetective.app */,
+				1DF8010F5784AB0E5C13674A /* BatteryDrainDetectiveTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		77C037C483DC6B00C463C5F9 /* BatteryDrainDetective */ = {
+			isa = PBXGroup;
+			children = (
+				DB71FB7734AB61B71DD91921 /* AppState.swift */,
+				C3DE2FC20E07D6D6267BEE36 /* BatteryDrainDetectiveApp.swift */,
+				0872E127B224CE126E736C88 /* BaselineEngine.swift */,
+				3F4A71F4A9BFBED7D2606210 /* DiagnosticEngine.swift */,
+				5B3CCBCBE4A8A495BB4A3EA0 /* DrainRateCalculator.swift */,
+				BD9B7EA4DAB89311DB64C0BD /* QuickCheckEngine.swift */,
+				E1DC6CB6ACEBB0532D68A47D /* ActivitySession.swift */,
+				EE5AE416C27E2F3EBF140B7E /* BatteryObservation.swift */,
+				C827E5000BACC0666E76BD3D /* ChargingSession.swift */,
+				7FF1179EB2B2BA94BFADB5BC /* DiagnosticResult.swift */,
+				E0C533BEE0A203984DEDE7FA /* Enums.swift */,
+				E39341DEDA5A95CA7CE04E7A /* PersonalBaseline.swift */,
+				9E5EE17E5AE5420B773AAC7F /* AppLockService.swift */,
+				004A0855312EA4EF5FAD520D /* BackgroundObservationService.swift */,
+				2BC39DC45D207DDC5853195A /* BatteryMonitorService.swift */,
+				3E6D5B23F1989A0C81014B26 /* ExportService.swift */,
+				0FFF28B4790A6F5B5E81C0AF /* LowPowerModeMonitorService.swift */,
+				A180E51CFFD4D76CEEA40ED0 /* NetworkMonitorService.swift */,
+				A1C15C3987C363EE7C81F827 /* NotificationService.swift */,
+				0B63751D40A9BEB8C7390768 /* ThermalMonitorService.swift */,
+				5E0F6465ABE579A0A4F830DD /* ModelContainer+Configuration.swift */,
+				7E356F673C7F7614D664BB0B /* SampleDataGenerator.swift */,
+				156E2094D42452FE264DE361 /* AppLogger.swift */,
+				0FED08320F4D8E6B2D846AF8 /* AppleSettingsHelper.swift */,
+				87A118A2EB02AF12748409DD /* DesignSystem.swift */,
+				4CE7CF4979867B715E3B46C7 /* Formatters.swift */,
+				3DA730995BEE974A13632300 /* ActivityLoggerView.swift */,
+				8A1C1DE9ADDF358C9F3E7CE6 /* ActivityViewModel.swift */,
+				430D7F6956AEBC963FE7BA2E /* ActivitySessionCard.swift */,
+				61E40B625F4B9733D71DD5BE /* ChargingTrackerView.swift */,
+				F76127D51E49C6AD7CADBA4B /* ChargingSessionRow.swift */,
+				EA63CDB05347194CB9D70E10 /* DashboardView.swift */,
+				327FC1AAF4104A13192FB8E9 /* DashboardViewModel.swift */,
+				11A29FBDD5FA106781C5C5F6 /* BatteryRingView.swift */,
+				6CE061AD627B793F6FD1796C /* MetricCardView.swift */,
+				1B009A874ADAB7151EA3D587 /* ObservedTrendChartView.swift */,
+				AF8E5195E01F1C24A61176C8 /* ScoreCardView.swift */,
+				EF6D41D3ECC02106389CB171 /* StatusBadge.swift */,
+				18FB226622D0F10533CB9CBC /* DiagnosticsView.swift */,
+				1A20EF67E2E13CFD43CC0453 /* QuickBatteryCheckView.swift */,
+				87607710A9F0602CBA80C4EF /* DiagnosticCardView.swift */,
+				BDAA0C2D792F17B72338B146 /* HistoryView.swift */,
+				037E0217AEB1FC0583024876 /* HistoryViewModel.swift */,
+				2CB2D84C504C48E27BB780F4 /* ObservationRowView.swift */,
+				A3C05AE5C42EE4178425880D /* OnboardingModel.swift */,
+				B4DD9C96CFB60B82F233DD7F /* OnboardingView.swift */,
+				82359635FA3CD629705FE917 /* AppearanceSettingsView.swift */,
+				3D29BFF59DA42A58AAAA2BCF /* AppleSettingsGuideView.swift */,
+				4DE782E8560B0617CEB4CD9A /* NotificationSettingsView.swift */,
+				C7BFBD59AB8C6DA32C43D29B /* PrivacyCenterView.swift */,
+				52C9477F669BA20338FEBBF5 /* SettingsView.swift */,
+				53159E1353DAC6942630F822 /* BatteryDrainWidget.swift */,
+				430D6F5E8C103174D353CBBB /* BatteryDrainWidgetBundle.swift */,
+				9F93D483028B39FFACE3949C /* Assets.xcassets */,
+				E09B11517373956E04BEBA3A /* PrivacyInfo.xcprivacy */,
+				2033D24AFA93E9CB5473D638 /* Info.plist */,
+				7F6A52E8D861A259F9B39A87 /* BatteryDrainDetective.entitlements */,
+			);
+			path = BatteryDrainDetective;
+			sourceTree = "<group>";
+		};
+		5B01700930551638EE080992 /* BatteryDrainDetectiveTests */ = {
+			isa = PBXGroup;
+			children = (
+				9A38346DB58670B54E7126E5 /* BaselineEngineTests.swift */,
+				314EF1179AD5B511F27B3819 /* DiagnosticEngineTests.swift */,
+				17F78EA46C1581CA5E3C0335 /* DrainRateCalculatorTests.swift */,
+				7AF87745F3AAC5AD3FEDE13C /* EdgeCasesTests.swift */,
+				7996AAB5396696F7D5F045B6 /* ExportServiceTests.swift */,
+				38D8CDFCCFAA0D3316018C2F /* QuickCheckEngineTests.swift */,
+			);
+			path = BatteryDrainDetectiveTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		87A11C273CBC4D69AF8383AE /* BatteryDrainDetective */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 91DB4798A91F95C66F5F66C8 /* Build configuration list for PBXNativeTarget "BatteryDrainDetective" */;
+			buildPhases = (
+				F06327D4C06FB36FB495D72B /* Sources */,
+				DC311F277FE8FE2B546D1CFA /* Frameworks */,
+				55D6FD11EAD4EF01C743E184 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BatteryDrainDetective;
+			productName = BatteryDrainDetective;
+			productReference = FEAD8D5B5FC9854C1E1F3D2D /* BatteryDrainDetective.app */;
+			productType = "com.apple.product-type.application";
+		};
+		30E8C6DAECFC07B70F49D2EB /* BatteryDrainDetectiveTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F784CDB781D624BFF3C47B3 /* Build configuration list for PBXNativeTarget "BatteryDrainDetectiveTests" */;
+			buildPhases = (
+				E0707DB5698DDB781E8DD79D /* Sources */,
+				A08AE63E4DB8EDE9CD14DA55 /* Frameworks */,
+				0A829BCA785B437D947C92E3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				473973C3D85690E8280DC530 /* PBXTargetDependency */,
+			);
+			name = BatteryDrainDetectiveTests;
+			productName = BatteryDrainDetectiveTests;
+			productReference = 1DF8010F5784AB0E5C13674A /* BatteryDrainDetectiveTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B9A8B27FD46F4FAC42423CAD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					87A11C273CBC4D69AF8383AE = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					30E8C6DAECFC07B70F49D2EB = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 87A11C273CBC4D69AF8383AE;
+					};
+				};
+			};
+			buildConfigurationList = FEEA668B833B084BC9C1EC1B /* Build configuration list for PBXProject "BatteryDrainDetective" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 396AE4B78ADCA057876B0448;
+			productRefGroup = B879358E0122ADB25F226773 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				87A11C273CBC4D69AF8383AE /* BatteryDrainDetective */,
+				30E8C6DAECFC07B70F49D2EB /* BatteryDrainDetectiveTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		55D6FD11EAD4EF01C743E184 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED36DA8418FD6CCE3B0196BB /* Assets.xcassets in Resources */,
+				6BE8345AEB53F84C87DE7E0F /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0A829BCA785B437D947C92E3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F06327D4C06FB36FB495D72B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A31AD35ED8E80430696B82A5 /* AppState.swift in Sources */,
+				2E53FA388ED5DE8B3061AF4F /* BatteryDrainDetectiveApp.swift in Sources */,
+				9F92B2349FD91B2E41073024 /* BaselineEngine.swift in Sources */,
+				7D4E4AF13BA463D5A200E0AB /* DiagnosticEngine.swift in Sources */,
+				C49005ACFC0EF1EF4A8E9C6C /* DrainRateCalculator.swift in Sources */,
+				B3DF777F8DA0ED6FF2B87F42 /* QuickCheckEngine.swift in Sources */,
+				0834B0F182F2ED340764A3E7 /* ActivitySession.swift in Sources */,
+				3A545230FA070FFA5009783E /* BatteryObservation.swift in Sources */,
+				031C6EECDEAD7F7ADB26B352 /* ChargingSession.swift in Sources */,
+				1675EFA373370D80A29F012A /* DiagnosticResult.swift in Sources */,
+				CF3BF00497DD388DC12B57DF /* Enums.swift in Sources */,
+				A16FEBF37EDB51CC498AF615 /* PersonalBaseline.swift in Sources */,
+				E1DE6C2345A2FEAA90A4D30A /* AppLockService.swift in Sources */,
+				72BA4737533FA99347C7F738 /* BackgroundObservationService.swift in Sources */,
+				0A543AE62571DA4A695A3122 /* BatteryMonitorService.swift in Sources */,
+				4B04517973266E229DA111E9 /* ExportService.swift in Sources */,
+				1D9B6DD3FE8D9106B9624C48 /* LowPowerModeMonitorService.swift in Sources */,
+				5B5B5712736116C197A1740D /* NetworkMonitorService.swift in Sources */,
+				D37F048B5F6327066806D131 /* NotificationService.swift in Sources */,
+				6ACA38AE8D6C59A75EA61205 /* ThermalMonitorService.swift in Sources */,
+				9EFD39B498B01C09488B7A52 /* ModelContainer+Configuration.swift in Sources */,
+				F50C4FF09C93751D1DB77CEE /* SampleDataGenerator.swift in Sources */,
+				A7B9DF1D5B20ED4E1622847C /* AppLogger.swift in Sources */,
+				87BB3E6E24A9967C4EE82EDA /* AppleSettingsHelper.swift in Sources */,
+				AD5BE6D972E5AC0D6C90E56C /* DesignSystem.swift in Sources */,
+				F25E56A8A3B3B4BBF6BAEEE4 /* Formatters.swift in Sources */,
+				224117E6ACE8C047C1EF0940 /* ActivityLoggerView.swift in Sources */,
+				EF48E085D3CF2EDBF95F7FE9 /* ActivityViewModel.swift in Sources */,
+				C7C5F6CAE939C569E98E21D6 /* ActivitySessionCard.swift in Sources */,
+				051BDFABC49817A3D62442A7 /* ChargingTrackerView.swift in Sources */,
+				102575CB0388665255382C38 /* ChargingSessionRow.swift in Sources */,
+				D8A9338193D2984304FBF9B0 /* DashboardView.swift in Sources */,
+				752793668DDED50B3A983E52 /* DashboardViewModel.swift in Sources */,
+				2937D034EFD03ACA19773E4C /* BatteryRingView.swift in Sources */,
+				AA6671C7D11E7D07E06EC9DE /* MetricCardView.swift in Sources */,
+				0724AA9E0B2F68421C0FE2B5 /* ObservedTrendChartView.swift in Sources */,
+				7DB630D711AAA2E41AD38127 /* ScoreCardView.swift in Sources */,
+				2713E96407A45972BF5D5664 /* StatusBadge.swift in Sources */,
+				A8680B7A993BD2EFCE8A270D /* DiagnosticsView.swift in Sources */,
+				FE318EB4F0F2D4796641FCA2 /* QuickBatteryCheckView.swift in Sources */,
+				7F700097FCAE50F215995842 /* DiagnosticCardView.swift in Sources */,
+				3FCC3104FFE22FFE792C18AB /* HistoryView.swift in Sources */,
+				E0FD71B9B028A35B14711FA6 /* HistoryViewModel.swift in Sources */,
+				98DC50FABFBCC58D99817B38 /* ObservationRowView.swift in Sources */,
+				A39E29DA77EB4795F37B6224 /* OnboardingModel.swift in Sources */,
+				12C04B0946E90DB7C1DB0F42 /* OnboardingView.swift in Sources */,
+				0C2A990EDCF7860F2873FAA5 /* AppearanceSettingsView.swift in Sources */,
+				A559E8856B62BCE4030094A1 /* AppleSettingsGuideView.swift in Sources */,
+				F5FBCB569A8CC7A02BB24489 /* NotificationSettingsView.swift in Sources */,
+				41684C3EFEC5AB066A10DD13 /* PrivacyCenterView.swift in Sources */,
+				D7B1D50CABB2E1535FB46B92 /* SettingsView.swift in Sources */,
+				FC5FDBCD9F1EFF63C0061780 /* BatteryDrainWidget.swift in Sources */,
+				26A46DCF65C461A6A66C8E37 /* BatteryDrainWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E0707DB5698DDB781E8DD79D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8DF1F9339F36BFFB1F20271 /* BaselineEngineTests.swift in Sources */,
+				A9486BFEC1BA43381FBC2680 /* DiagnosticEngineTests.swift in Sources */,
+				4D55D99A09C0F2D976977BA1 /* DrainRateCalculatorTests.swift in Sources */,
+				4F927BB602275CD1BDDF10B8 /* EdgeCasesTests.swift in Sources */,
+				87D5010CAC4610B0FD615D86 /* ExportServiceTests.swift in Sources */,
+				FD7DAA4AC75060380936F456 /* QuickCheckEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		473973C3D85690E8280DC530 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 87A11C273CBC4D69AF8383AE /* BatteryDrainDetective */;
+			targetProxy = A8AA81438BA5E9880F61B988 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		DDF18388A5A6BF12606AA040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1818EAFC7212389B4B45BC12 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		1D9935360C931D8A73CA989C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BatteryDrainDetective/Resources/BatteryDrainDetective.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_KEY_CFBundleDisplayName = "Battery Detective";
+				INFOPLIST_FILE = "BatteryDrainDetective/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batterydetective.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8099F35A4C7BE2248C0502EC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "BatteryDrainDetective/Resources/BatteryDrainDetective.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_KEY_CFBundleDisplayName = "Battery Detective";
+				INFOPLIST_FILE = "BatteryDrainDetective/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batterydetective.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		41C7A2B18EED828661A6D2FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_KEY_CFBundlePackageType = BNDL;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batterydetective.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BatteryDrainDetective.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BatteryDrainDetective";
+			};
+			name = Debug;
+		};
+		F84D12D2A54EA8F83C3FE87E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_KEY_CFBundlePackageType = BNDL;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.batterydetective.appTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BatteryDrainDetective.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BatteryDrainDetective";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FEEA668B833B084BC9C1EC1B /* Build configuration list for PBXProject "BatteryDrainDetective" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DDF18388A5A6BF12606AA040 /* Debug */,
+				1818EAFC7212389B4B45BC12 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		91DB4798A91F95C66F5F66C8 /* Build configuration list for PBXNativeTarget "BatteryDrainDetective" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D9935360C931D8A73CA989C /* Debug */,
+				8099F35A4C7BE2248C0502EC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9F784CDB781D624BFF3C47B3 /* Build configuration list for PBXNativeTarget "BatteryDrainDetectiveTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41C7A2B18EED828661A6D2FE /* Debug */,
+				F84D12D2A54EA8F83C3FE87E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B9A8B27FD46F4FAC42423CAD /* Project object */;
+}
