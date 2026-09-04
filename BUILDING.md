@@ -18,7 +18,7 @@ Before building the project, ensure you have:
 
 1. Clone or download the repository to your Mac:
    ```bash
-   git clone https://github.com/opensource/battery-drain-detective.git
+   git clone https://github.com/vikrant-project/battery-drain-detective.git
    cd battery-drain-detective
    ```
 2. Open the Xcode project:

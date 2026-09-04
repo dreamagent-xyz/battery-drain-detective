@@ -11,6 +11,9 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 jobs:
   build-test-and-package:
     name: Build, Test & Package IPA
@@ -61,3 +64,26 @@ jobs:
           name: BatteryDrainDetective-IPA
           path: BatteryDrainDetective.ipa
           retention-days: 14
+
+      - name: Create / Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: github.ref == 'refs/heads/main'
+        with:
+          tag_name: v1.0.0
+          name: "Battery Drain Detective v1.0.0 (Production Release)"
+          body: |
+            ## Battery Drain Detective v1.0.0 — Production iOS Release 🔍⚡
+            
+            Installable iOS application packaged as an `.ipa` binary.
+            
+            ### Included in this Release:
+            - **`BatteryDrainDetective.ipa`**: Pre-packaged native iOS app bundle (ARM64 64-bit Mach-O executable).
+            - **Full Design System Implementation**: Custom dark theme, 120pt Battery Ring, 94pt metric cards, 160pt trend chart, 76pt activity grid, and 8 screens.
+            - **Public Apple API Diagnostics**: 100% local SwiftData storage, personal baseline moving average, thermal correlation, and 0-100 diagnostic engine.
+            
+            ### Sideloading Instructions:
+            1. Download `BatteryDrainDetective.ipa` below.
+            2. Open with **AltStore**, **SideStore**, or **Sideloadly** to install directly to your iPhone (iOS 17+).
+          files: BatteryDrainDetective.ipa
+          token: ${{ secrets.GITHUB_TOKEN }}
+        continue-on-error: true
