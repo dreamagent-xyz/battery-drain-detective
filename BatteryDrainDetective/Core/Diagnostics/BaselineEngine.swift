@@ -76,6 +76,7 @@ public enum BaselineEngine {
 
         // Calculate variance / standard deviation
         let variance = rates.map { pow($0 - meanRate, 2.0) }.reduce(0, +) / Double(rates.count)
+        let standardDeviation = sqrt(variance)
         let margin = max(1.0, 1.5 * standardDeviation)
         let lowerBound = max(0.5, meanRate - margin)
         let upperBound = meanRate + margin

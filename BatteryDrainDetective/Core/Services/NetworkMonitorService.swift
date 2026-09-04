@@ -23,7 +23,7 @@ public final class NetworkMonitorService: ObservableObject {
     public init() {
         self.monitor = NWPathMonitor()
         self.monitor.pathUpdateHandler = { [weak self] path in
-            DispatchQueue.main.async {
+            Task { @MainActor [weak self] in
                 self?.handlePathUpdate(path)
             }
         }
