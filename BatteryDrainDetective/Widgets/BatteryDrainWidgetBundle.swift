@@ -9,9 +9,11 @@
 import WidgetKit
 import SwiftUI
 
+#if WIDGET_EXTENSION
 @main
 struct BatteryDrainWidgetBundle: WidgetBundle {
     var body: some Widget {
         BatteryDrainWidget()
     }
 }
+#endif
