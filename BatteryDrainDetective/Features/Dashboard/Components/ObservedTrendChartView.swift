@@ -35,11 +35,11 @@ public struct ObservedTrendChartView: View {
             let calendar = Calendar.current
             let startOfDay = calendar.startOfDay(for: now)
             return [
-                BatteryObservation(timestamp: startOfDay.addingTimeInterval(0), batteryLevel: 1.0, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
-                BatteryObservation(timestamp: startOfDay.addingTimeInterval(6 * 3600), batteryLevel: 0.92, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
-                BatteryObservation(timestamp: startOfDay.addingTimeInterval(12 * 3600), batteryLevel: 0.78, isCharging: false, thermalState: .nominal, isLowPowerMode: false),
-                BatteryObservation(timestamp: startOfDay.addingTimeInterval(18 * 3600), batteryLevel: 0.65, isCharging: false, thermalState: .fair, isLowPowerMode: false),
-                BatteryObservation(timestamp: startOfDay.addingTimeInterval(24 * 3600), batteryLevel: 0.48, isCharging: false, thermalState: .nominal, isLowPowerMode: false)
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(0), batteryLevel: 1.0, batteryState: .unplugged, isLowPowerMode: false, thermalState: .nominal, networkType: .wifi, source: .foregroundPeriodic),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(6 * 3600), batteryLevel: 0.92, batteryState: .unplugged, isLowPowerMode: false, thermalState: .nominal, networkType: .wifi, source: .foregroundPeriodic),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(12 * 3600), batteryLevel: 0.78, batteryState: .unplugged, isLowPowerMode: false, thermalState: .nominal, networkType: .wifi, source: .foregroundPeriodic),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(18 * 3600), batteryLevel: 0.65, batteryState: .unplugged, isLowPowerMode: false, thermalState: .fair, networkType: .wifi, source: .foregroundPeriodic),
+                BatteryObservation(timestamp: startOfDay.addingTimeInterval(24 * 3600), batteryLevel: 0.48, batteryState: .unplugged, isLowPowerMode: false, thermalState: .nominal, networkType: .wifi, source: .foregroundPeriodic)
             ]
         }
         return observations
