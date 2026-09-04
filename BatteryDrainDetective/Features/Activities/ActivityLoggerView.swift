@@ -32,12 +32,12 @@ public struct ActivityLoggerView: View {
     private let activityItems: [ActivityItemConfig] = [
         ActivityItemConfig(type: .gaming, label: "Gaming", icon: "gamecontroller.fill", color: AppTheme.primaryGreen),
         ActivityItemConfig(type: .videoStreaming, label: "Streaming", icon: "play.tv.fill", color: AppTheme.dangerRed),
-        ActivityItemConfig(type: .navigationGPS, label: "Navigation", icon: "location.fill", color: AppTheme.infoBlue),
-        ActivityItemConfig(type: .cameraRecording, label: "Camera", icon: "camera.fill", color: AppTheme.warningOrange),
-        ActivityItemConfig(type: .personalHotspot, label: "Hotspot", icon: "personalhotspot", color: AppTheme.primaryGreen),
+        ActivityItemConfig(type: .navigation, label: "Navigation", icon: "location.fill", color: AppTheme.infoBlue),
+        ActivityItemConfig(type: .camera, label: "Camera", icon: "camera.fill", color: AppTheme.warningOrange),
+        ActivityItemConfig(type: .hotspot, label: "Hotspot", icon: "personalhotspot", color: AppTheme.primaryGreen),
         ActivityItemConfig(type: .cellularHeavy, label: "Cellular Heavy", icon: "antenna.radiowaves.left.and.right", color: AppTheme.accentGreen),
-        ActivityItemConfig(type: .bluetoothTransfer, label: "Bluetooth", icon: "wave.3.forward.circle.fill", color: AppTheme.infoBlue),
-        ActivityItemConfig(type: .socialMedia, label: "Work", icon: "briefcase.fill", color: AppTheme.textPrimary)
+        ActivityItemConfig(type: .bluetooth, label: "Bluetooth", icon: "wave.3.forward.circle.fill", color: AppTheme.infoBlue),
+        ActivityItemConfig(type: .work, label: "Work", icon: "briefcase.fill", color: AppTheme.textPrimary)
     ]
 
     @State private var selectedActivityType: UserActivityType = .gaming

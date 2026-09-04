@@ -197,7 +197,7 @@ public struct DashboardView: View {
         }()
         let delta: Int = {
             if let s = lastSession {
-                return max(1, s.percentageGained)
+                return max(1, s.percentageGained ?? 0)
             }
             return 39
         }()

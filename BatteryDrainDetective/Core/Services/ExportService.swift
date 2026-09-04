@@ -8,8 +8,32 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
 import UIKit
 import OSLog
+
+public struct ShareActivityItem: Identifiable {
+    public let id = UUID()
+    public let url: URL
+
+    public init(url: URL) {
+        self.url = url
+    }
+}
+
+public struct ShareSheet: UIViewControllerRepresentable {
+    public let activityItems: [Any]
+
+    public init(activityItems: [Any]) {
+        self.activityItems = activityItems
+    }
+
+    public func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: activityItems, applicationActivities: nil)
+    }
+
+    public func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
+}
 
 public struct ExportPayload: Codable {
     public let appName: String
@@ -152,7 +176,23 @@ public enum ExportService {
         return tempURL
     }
 
-    // MARK: - Formatted Diagnostic Report
+    // MARK: - Markdown Diagnostic Report URL Export
+    public static func generateMarkdownReport(
+        observations: [BatteryObservation],
+        activities: [ActivitySession]
+    ) throws -> URL {
+        let text = generateDiagnosticReport(
+            observations: observations,
+            activities: activities,
+            baseline: nil,
+            latestDiagnostic: nil
+        )
+        let tempURL = FileManager.default.temporaryDirectory.appendingPathComponent("BatteryDrainDetective_Report_\(Int(Date().timeIntervalSince1970)).md")
+        try text.write(to: tempURL, atomically: true, encoding: .utf8)
+        return tempURL
+    }
+
+    // MARK: - Formatted Diagnostic Report String
     public static func generateDiagnosticReport(
         observations: [BatteryObservation],
         activities: [ActivitySession],
