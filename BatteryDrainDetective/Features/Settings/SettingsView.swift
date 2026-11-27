@@ -114,7 +114,7 @@ public struct SettingsView: View {
                                 .foregroundColor(AppTheme.textSecondary)
                         }
 
-                        Link(destination: URL(string: "https://github.com/vikrant-project/battery-drain-detective")!) {
+                        Link(destination: URL(string: "https://github.com/dreamagent-xyz/battery-drain-detective")!) {
                             HStack {
                                 Text("GitHub Repository")
                                     .font(.system(size: 15))
